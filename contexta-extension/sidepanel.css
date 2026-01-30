@@ -68,3 +68,8 @@ button:hover {
     margin-bottom: 10px;
     line-height: 1.5;
 }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}

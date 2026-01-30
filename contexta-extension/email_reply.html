@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Contexta Assistant</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Contexta Assistant</h2>
+        </div>
+
+        <div class="actions">
+            <!-- <button id="summarizeBtn">Summarize</button> -->
+            <button id="emailreply"><a href="sidepanel.html">Back</a></button>
+        </div>
+
+        <div class="notes">
+            <h3>Inbox Email</h3>
+            <textarea id="notes" placeholder="Inbox Email here"></textarea>
+
+            <h3>Choose a tone:</h3>
+            <select id="id" name="name">
+                <option value="friendly">friendly</option>
+                <option value="formal">formal</option>
+                <option value="Casual">Casual</option>
+            </select>
+            <button id="generateReply">Generate reply</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>
