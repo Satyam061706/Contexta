@@ -10,7 +10,9 @@ import org.springframework.web.reactive.function.client.WebClient;
 //import tools.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.util.List;
 import java.util.Map;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 @Service
 public class ResearchService {
@@ -35,25 +37,28 @@ public class ResearchService {
 
         // Query the AI Model API
         Map<String, Object> requestBody = Map.of(
-                "contents", new Object[] {
-                        Map.of("parts", new Object[]{
+                "contents", List.of(
+                        Map.of("parts", List.of(
                                 Map.of("text", prompt)
-                        })
-                }
+                        ))
+                )
         );
 
-        String response = webClient.post()
-                .uri(geminiApiUrl + "?key=" + geminiApiKey)
-                .header("Content-Type", "application/json")
-                .bodyValue(requestBody)
-                .retrieve()
-                .bodyToMono(String.class)
-                .block();
+        try {
+            return webClient.post()
+                    .uri(geminiApiUrl + "?key=" + geminiApiKey)
+                    .header("Content-Type", "application/json")
+                    .bodyValue(requestBody)
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .map(this::extractTextFromResponse)
+                    .block();
+        } catch (WebClientResponseException e) {
+            return "API Error: " + e.getResponseBodyAsString();
+        } catch (Exception e) {
+            return "Internal Error: " + e.getMessage();
+        }
 
-        // Parse the response
-        // Return response
-
-        return extractTextFromResponse(response);
     }
 
     private String extractTextFromResponse(String response) {
