@@ -1,31 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
     <title>Contexta Assistant</title>
     <link rel="stylesheet" href="sidepanel.css">
 </head>
-
 <body>
     <div class="container">
         <div class="header">
-            <h2>Contexta Assistant</h2>
+            <h2>✨ Contexta</h2>
         </div>
 
-        <div class="actions">
-            <button id="summarizeBtn">Summarize</button>
-            <button id="emailreply"><a href="email_reply.html">Email-Reply</a></button>
+        <div class="glass-panel">
+            <div class="actions">
+                <button id="summarizeBtn" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 3v5h5M16 13H8M16 17H8M10 9H8"/></svg>
+                    Summarize
+                </button>
+                <a href="email_reply.html" style="flex:1;text-decoration:none;display:flex;">
+                    <button id="emailreply" class="btn-primary btn-secondary" style="width:100%">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        Email Reply
+                    </button>
+                </a>
+            </div>
         </div>
 
-        <div class="notes">
+        <div class="glass-panel notes">
             <h3>Research Notes</h3>
-            <textarea id="notes" placeholder="Take notes here"></textarea>
-            <button id="saveNotesBtn">Save Notes</button>
+            <textarea id="notes" class="glass-input" placeholder="Capture your insights here..."></textarea>
+            <button id="saveNotesBtn" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Notes
+            </button>
         </div>
 
         <div id="results"></div>
     </div>
     <script src="sidepanel.js"></script>
 </body>
-
 </html>
